@@ -1,6 +1,5 @@
 import {Link} from 'react-router';
 
-//TODO #1B: Import links from react router and create NavMenu
 const NavMenu = ({setCurrentPage})=>{
     return(
         <nav>
