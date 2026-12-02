@@ -7,13 +7,14 @@ import ClosetPage from './components/pages/ClosetPage';
 import CreatePage from './components/pages/CreatePage';
 import HomePage from './components/pages/HomePage';
 import Header from './components/Header';
+import Footer from './components/Footer';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
 
   return (
     <div>
-      <Header></Header>
+      <Header />
       <main>
       <NavMenu setCurrentPage={setCurrentPage} />
 
@@ -25,10 +26,7 @@ function App() {
         <Route path="*" element={<Navigate to="/" />} /> {/*Redirects back to homepage */}
       </Routes>
       </main>
-      <footer>
-
-      </footer>
-
+      <Footer />
     </div>
   )
 }

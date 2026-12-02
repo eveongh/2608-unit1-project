@@ -5,8 +5,8 @@ const Header = () => {
               <strong>Closet App</strong>  
             </div>
         </header>
-    )
-}
+    );
+};
 
 export default Header;
 
