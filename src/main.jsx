@@ -4,7 +4,7 @@ import './index.css'
 import {BrowserRouter} from 'react-router'
 import App from './App.jsx'
 
-//BrowserRouter - makes the page links work. acts as the GPS for react.  
+//BrowserRouter - makes the page links for nav work. acts as the GPS for react.  
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

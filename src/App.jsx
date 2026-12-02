@@ -6,23 +6,30 @@ import AboutPage from './components/pages/AboutPage';
 import ClosetPage from './components/pages/ClosetPage';
 import CreatePage from './components/pages/CreatePage';
 import HomePage from './components/pages/HomePage';
+import Header from './components/Header';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
 
   return (
-    <>
-    <NavMenu setCurrentPage={setCurrentPage} />
+    <div>
+      <Header></Header>
+      <main>
+      <NavMenu setCurrentPage={setCurrentPage} />
 
+      <Routes>
+        <Route path="/" element={<HomePage setCurrentPage={setCurrentPage}/>} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/closet" element={<ClosetPage />} />
+        <Route path="/create" element={<CreatePage />} />
+        <Route path="*" element={<Navigate to="/" />} /> {/*Redirects back to homepage */}
+      </Routes>
+      </main>
+      <footer>
 
-    <Routes>
-      <Route path="/" element={<HomePage setCurrentPage={setCurrentPage}/>} />
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="/closet" element={<ClosetPage />} />
-      <Route path="/create" element={<CreatePage />} />
-      <Route path="*" element={<Navigate to="/" />} /> {/*Redirects back to homepage */}
-    </Routes>
-    </>
+      </footer>
+
+    </div>
   )
 }
 
