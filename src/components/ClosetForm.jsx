@@ -2,8 +2,8 @@ const ClosetForm = () => {
     return (
         <form>
         <fieldset>
-          <label htmlFor="image">Upload item: </label>
-          <input type="file" id="image"/>
+          <label htmlFor="image-upload">Add an item: </label>
+          <input type="file" id="image-upload" accept="image/*"/> 
         </fieldset>
         <fieldset>
           <label htmlFor="itemname">Item name: </label>
@@ -22,10 +22,7 @@ const ClosetForm = () => {
             <input type="radio" id="accessories" name="category" required/>
             <label htmlFor="accessories">Accessories</label>
         </fieldset>
-
         <button type="submit">Submit</button>
-
-
         </form>
     )
 }
