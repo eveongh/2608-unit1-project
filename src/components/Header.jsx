@@ -9,5 +9,3 @@ const Header = () => {
 };
 
 export default Header;
-
-//TODO: Logo + name of app. This should appear everywhere in the app. 
