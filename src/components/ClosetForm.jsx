@@ -5,11 +5,12 @@ const ClosetForm = ({onSave}) => {
   const [name, setName] = useState('');
   const [category, setCategory] = useState('');
   const [errors, setErrors] = useState({});
+  const [image, setImage] = useState('');
 
   const validate = () => {
     const next = {};
     if (name.trim().length>MAX_NAME_LENGTH)
-      next.name='Please keep name to ${MAX_NAME_LENGTH} characters or fewer.'
+      next.name=`Please keep name to ${MAX_NAME_LENGTH} characters or fewer.`
     if (!category) next.category = 'Please pick a category';
     return next; 
   };

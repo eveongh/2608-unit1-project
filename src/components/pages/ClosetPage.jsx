@@ -21,9 +21,9 @@ const ClosetPage = ({items, onAddItem}) => {
                 <p> Your closet is empty. Add your first item.</p>
             ):(
                 <ul>
-                    {items.map((items)=>(
+                    {items.map((item)=>(
                         <li key={items.id}>
-                            <strong>{items.name||items.category}</strong>
+                            <strong>{item.name||item.category}</strong>
                         </li>
                     ))}
                 </ul>

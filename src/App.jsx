@@ -7,7 +7,7 @@ import HomePage from './components/pages/HomePage';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import {useState, useEffect} from 'react';
-import {ITEMS_KEY, OUTFITS_KEY} from 'react';
+import {ITEMS_KEY, OUTFITS_KEY} from './shared.js';
 
 const loadList = (key) => {
   try {
@@ -30,7 +30,7 @@ useEffect(() => {
   try {
     localStorage.setItem(ITEMS_KEY,JSON.stringify(items));
     localStorage.setItem(OUTFITS_KEY, JSON.stringify(outfits));
-  } catch {
+  } catch (error) {
     console.error(error);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setStorageError('Browser is full. Please remove some items to make space.')
