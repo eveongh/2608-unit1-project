@@ -23,12 +23,40 @@ function App() {
 //Load saved items list once when the app starts
 const [items, setItems] = useState(() => loadList(ITEMS_KEY)); //gives us the current value of (items) and a function to change it to (setItems)
 const [outfits, setOutfits] = useState(() => loadList(OUTFITS_KEY));
+const [storageError, setStorageError] = useState('');
 
-//saves inventory
-useEffect(() => { 
-  localStorage.setItem(ITEMS_KEY, JSON.stringify(items)); //has to stringify bc local storage can only store text
-  localStorage.setItem(OUTFITS_KEY, JSON.stringify(outfits));
+//After items or outfits change, copy to localStorage
+useEffect(() => {
+  try {
+    localStorage.setItem(ITEMS_KEY,JSON.stringify(items));
+    localStorage.setItems(OUTFITS_KEY, JSON.stringify(outfits));
+  } catch {
+    //Will only run if save fails
+    setStorageError('Browser storage is full. Your changes will be lost when you refresh. Please delete an item to clear up space.')
+  }
 }, [items, outfits]);
+
+ // Each handler clears an old storage message first.
+  const addItem = (fields) => {
+    setStorageError('');
+    setItems((prev) => [...prev, { ...fields, id: Date.now() }]);
+  };
+  const updateItem = (id, fields) => {
+    setStorageError('');
+    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, ...fields } : item)));
+  };
+  const deleteItem = (id) => {
+    setStorageError('');
+    setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+  const addOutfit = (fields) => {
+    setStorageError('');
+    setOutfits((prev) => [...prev, { ...fields, id: Date.now() }]);
+  };
+  const deleteOutfit = (id) => {
+    setStorageError('');
+    setOutfits((prev) => prev.filter((outfit) => outfit.id !== id));
+  };
 
   return (
     <div>
