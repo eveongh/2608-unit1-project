@@ -2,10 +2,10 @@ import ClosetForm from "../ClosetForm";
 
 const ClosetPage = () => {
     return (
-        <main>
+        <div>
             <h1>My Closet</h1>
             <ClosetForm />
-        </main>
+        </div>
     ) 
 }
 

@@ -1,4 +1,3 @@
-import {useState} from 'react';
 import NavMenu from '../components/NavMenu.jsx';
 
 const Header = () => {

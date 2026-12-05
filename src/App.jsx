@@ -6,8 +6,30 @@ import CreatePage from './components/pages/CreatePage';
 import HomePage from './components/pages/HomePage';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import {useState, useEffect} from 'react';
+import {ITEMS_KEY, OUTFITS_KEY} from 'react';
+
+const loadList = (key) => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+};
 
 function App() {
+
+//Load saved items list once when the app starts
+const [items, setItems] = useState(() => loadList(ITEMS_KEY)); //gives us the current value of (items) and a function to change it to (setItems)
+const [outfits, setOutfits] = useState(() => loadList(OUTFITS_KEY));
+
+//saves inventory
+useEffect(() => { 
+  localStorage.setItem(ITEMS_KEY, JSON.stringify(items)); //has to stringify bc local storage can only store text
+  localStorage.setItem(OUTFITS_KEY, JSON.stringify(outfits));
+}, [items, outfits]);
+
   return (
     <div>
       <Header />
