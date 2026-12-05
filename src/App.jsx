@@ -29,30 +29,40 @@ const [storageError, setStorageError] = useState('');
 useEffect(() => {
   try {
     localStorage.setItem(ITEMS_KEY,JSON.stringify(items));
-    localStorage.setItems(OUTFITS_KEY, JSON.stringify(outfits));
+    localStorage.setItem(OUTFITS_KEY, JSON.stringify(outfits));
   } catch {
-    //Will only run if save fails
-    setStorageError('Browser storage is full. Your changes will be lost when you refresh. Please delete an item to clear up space.')
+    console.error(error);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setStorageError('Browser is full. Please remove some items to make space.')
   }
 }, [items, outfits]);
 
- // Each handler clears an old storage message first.
+ // functions 
+ //this clears storage
   const addItem = (fields) => {
     setStorageError('');
     setItems((prev) => [...prev, { ...fields, id: Date.now() }]);
   };
+
+  //this updates the item
   const updateItem = (id, fields) => {
     setStorageError('');
     setItems((prev) => prev.map((item) => (item.id === id ? { ...item, ...fields } : item)));
   };
+
+  //this deletes items
   const deleteItem = (id) => {
     setStorageError('');
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
+
+  //this adds outfits
   const addOutfit = (fields) => {
     setStorageError('');
     setOutfits((prev) => [...prev, { ...fields, id: Date.now() }]);
   };
+
+  //this deletes outfits 
   const deleteOutfit = (id) => {
     setStorageError('');
     setOutfits((prev) => prev.filter((outfit) => outfit.id !== id));
@@ -62,11 +72,21 @@ useEffect(() => {
     <div>
       <Header />
       <main>
+      {storageError &&  <p role="alert">{storageError}</p>}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/closet" element={<ClosetPage />} />
-        <Route path="/create" element={<CreatePage />} />
+        <Route path="/closet" element={<ClosetPage 
+        //giving functions to pages
+          items={items}
+          outfits={outfits}
+          onAddItem={addItem}
+          onUpdateItem={updateItem}
+          onDeleteItem={deleteItem}
+          onDeleteOutfit={deleteOutfit}/>} />
+        <Route path="/create" element={<CreatePage 
+          items={items}
+          onAddOutfit={addOutfit}/>} />
         <Route path="*" element={<Navigate to="/" />} /> {/*Redirects back to homepage */}
       </Routes>
       </main>
