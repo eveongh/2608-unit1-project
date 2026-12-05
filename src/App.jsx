@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import './App.css';
-import NavMenu from './components/NavMenu';
 import {Navigate, Routes, Route} from 'react-router';
 import AboutPage from './components/pages/AboutPage';
 import ClosetPage from './components/pages/ClosetPage';
@@ -10,15 +8,12 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('home');
-
   return (
     <div>
       <Header />
       <main>
-      <NavMenu setCurrentPage={setCurrentPage} />
       <Routes>
-        <Route path="/" element={<HomePage setCurrentPage={setCurrentPage}/>} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/closet" element={<ClosetPage />} />
         <Route path="/create" element={<CreatePage />} />

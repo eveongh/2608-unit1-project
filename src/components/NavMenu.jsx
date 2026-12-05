@@ -1,6 +1,6 @@
 import {Link} from 'react-router';
 
-const NavMenu = ({setCurrentPage})=>{
+const NavMenu = ( )=>{
     return(
         <nav>
             <ul>
