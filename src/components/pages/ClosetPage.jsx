@@ -1,10 +1,33 @@
+import {useState} from 'react';
 import ClosetForm from "../ClosetForm";
 
-const ClosetPage = () => {
+const ClosetPage = ({items, onAddItem}) => {
+    const [notice, setNotice] = useState('');
+    
+    //confirmation msg that user upload was successful 
+    const handleSave= (fields) => {
+        onAddItem(fields);
+        setNotice(`Added "${fields.name || fields.category}" to your closet.`);
+    };
+
     return (
         <div>
             <h1>My Closet</h1>
-            <ClosetForm />
+            <ClosetForm onSave={handleSave} />
+            {notice && <p role="status">{notice}</p>}
+
+            <h2>Your items</h2>
+            {items.length ===0?(
+                <p> Your closet is empty. Add your first item.</p>
+            ):(
+                <ul>
+                    {items.map((items)=>(
+                        <li key={items.id}>
+                            <strong>{items.name||items.category}</strong>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     ) 
 }
