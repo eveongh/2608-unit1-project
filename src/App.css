@@ -1,0 +1,5 @@
+/* images uploaded were too large. this makes it so they don't take over the page */
+img {
+    max-width: 200px; 
+    height: auto;
+}

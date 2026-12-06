@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import ClosetForm from "../ClosetForm";
 
-const ClosetPage = ({items, onAddItem}) => {
+const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
     const [notice, setNotice] = useState('');
     
     //confirmation msg that user upload was successful 
@@ -9,6 +9,12 @@ const ClosetPage = ({items, onAddItem}) => {
         onAddItem(fields);
         setNotice(`Added "${fields.name || fields.category}" to your closet.`);
     };
+
+    //delete
+    const handleDelete = (item) => {
+        onDeleteItem(item.id);
+        setNotice(`Deleted ${item.name||item.category}`);
+    }
 
     return (
         <div>
@@ -23,15 +29,16 @@ const ClosetPage = ({items, onAddItem}) => {
                 <ul>
                     {items.map((item)=>(
                         <li key={items.id}>
-                            {item.imageSrc && <img src={item.imageSrc} alt={item.name || item.category} />}
-                            <strong>{item.name||item.category}</strong> ({item.category})
+                             {item.imageSrc && <img src={item.imageSrc} alt = {item.name || item.category} />}
+                            <strong>{item.name || item.category}</strong>
+                            <button type="button" onClick={() => handleDelete(item)}>Delete</button>
                         </li>
                     ))}
                 </ul>
             )}
         </div>
-    ) 
-}
+    ); 
+};
 
 export default ClosetPage;
 

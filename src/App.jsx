@@ -52,11 +52,18 @@ useEffect(() => {
     setItems((prev) => prev.map((item) => (item.id === id ? { ...item, ...fields } : item)));
   };
 
-  //this deletes items
+  //this deletes items from closet
   const deleteItem = (id) => {
     setStorageError('');
-    setItems((prev) => prev.filter((item) => item.id !== id));
-  };
+    setItems((prev) => prev.filter((item) => item.id !== id)); //keep everything except this
+
+    setOutfits((prev) => 
+    prev.map((outfit) => ({
+      ...outfit,
+      itemIds: (outfit.itemIds || []).filter((itemId)=> itemId !== id),
+    }))
+  );
+};
 
   //this adds outfits
   const addOutfit = (fields) => {
