@@ -23,7 +23,8 @@ const ClosetPage = ({items, onAddItem}) => {
                 <ul>
                     {items.map((item)=>(
                         <li key={items.id}>
-                            <strong>{item.name||item.category}</strong>
+                            {item.imageSrc && <img src={item.imageSrc} alt={item.name || item.category} />}
+                            <strong>{item.name||item.category}</strong> ({item.category})
                         </li>
                     ))}
                 </ul>

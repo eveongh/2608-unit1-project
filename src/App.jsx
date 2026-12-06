@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import {useState, useEffect} from 'react';
 import {ITEMS_KEY, OUTFITS_KEY} from './shared.js';
 
+//read the saved items in closet.. if broken or missing return blank
 const loadList = (key) => {
   try {
     const saved = JSON.parse(localStorage.getItem(key));
@@ -20,28 +21,29 @@ const loadList = (key) => {
 
 function App() {
 
-//Load saved items list once when the app starts
+//load saved items list once when the app starts
 const [items, setItems] = useState(() => loadList(ITEMS_KEY)); //gives us the current value of (items) and a function to change it to (setItems)
-const [outfits, setOutfits] = useState(() => loadList(OUTFITS_KEY));
+const [outfits, setOutfits] = useState(()=> loadList(OUTFITS_KEY));
 const [storageError, setStorageError] = useState('');
 
-//After items or outfits change, copy to localStorage
+//after items or outfits change, copy to localStorage
 useEffect(() => {
   try {
     localStorage.setItem(ITEMS_KEY,JSON.stringify(items));
     localStorage.setItem(OUTFITS_KEY, JSON.stringify(outfits));
   } catch (error) {
     console.error(error);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    //line below tells ESLint to ignore this error on the next line. error is allowed inside useEffect without flagging it. 
+    // eslint-disable-next-line react-hooks/set-state-in-effect 
     setStorageError('Browser is full. Please remove some items to make space.')
   }
 }, [items, outfits]);
 
- // functions 
  //this clears storage
   const addItem = (fields) => {
     setStorageError('');
-    setItems((prev) => [...prev, { ...fields, id: Date.now() }]);
+  //crypto.randomUUID() creates a unique ID (random number generator)
+    setItems((prev) => [...prev, { ...fields, id: crypto.randomUUID() }]);
   };
 
   //this updates the item
@@ -59,7 +61,7 @@ useEffect(() => {
   //this adds outfits
   const addOutfit = (fields) => {
     setStorageError('');
-    setOutfits((prev) => [...prev, { ...fields, id: Date.now() }]);
+    setOutfits((prev) => [...prev, { ...fields, id: crypto.randomUUID() }]);
   };
 
   //this deletes outfits 
@@ -74,7 +76,7 @@ useEffect(() => {
       <main>
       {storageError &&  <p role="alert">{storageError}</p>}
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<HomePage items={items} outfits={outfits}/>} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/closet" element={<ClosetPage 
         //giving functions to pages

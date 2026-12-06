@@ -5,13 +5,29 @@ const ClosetForm = ({onSave}) => {
   const [name, setName] = useState('');
   const [category, setCategory] = useState('');
   const [errors, setErrors] = useState({});
-  const [image, setImage] = useState('');
+  const [imageSrc, setImageSrc] = useState('');
 
+  //when photo picked - e is short for event. in this case, new image is the event.
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if(!file) return; 
+
+ //bc we are using local storage, image needs to be converted into Base64... 
+ //spread syntax '...' to copy existing key-value pairs into the new object
+  setErrors((prev)=> ({...prev,image:''}));
+  const reader = new FileReader();
+  reader.onload=()=>setImageSrc(reader.result);
+  reader.readAsDataURL(file); 
+};
+
+    //validations
   const validate = () => {
     const next = {};
-    if (name.trim().length>MAX_NAME_LENGTH)
-      next.name=`Please keep name to ${MAX_NAME_LENGTH} characters or fewer.`
-    if (!category) next.category = 'Please pick a category';
+    if (!imageSrc) next.image = 'Please add an image';
+    if (name.trim().length > MAX_NAME_LENGTH) {
+      next.name= `Please keep the name to ${MAX_NAME_LENGTH} characters or fewer`
+    }
+    if (!category) next.category = `Please select a category`;
     return next; 
   };
 
@@ -22,18 +38,23 @@ const ClosetForm = ({onSave}) => {
     setErrors(nextErrors); 
     if (Object.keys(nextErrors).length>0) return; 
 
-    onSave({name:name.trim(), category});
+    onSave({name: name.trim(),category, imageSrc});
 
     //clears the form after successful save
     setName('');
     setCategory('');
+    setImageSrc('');
+    e.target.reset();
   }
 
     return (
         <form onSubmit = {handleSubmit} noValidate>
         <fieldset>
           <label htmlFor="image-upload">Add an item: </label>
-          <input type="file" id="image-upload" accept="image/*"/> 
+          <input type="file" id="image-upload" accept="image/*"
+        onChange = {handleImageChange}/> 
+        {imageSrc && <img src ={imageSrc} alt = "preview"/>}
+        {errors.image && <p role = "alert">{errors.image}</p>}
         </fieldset>
         <fieldset>
           <label htmlFor="itemname">Item name: </label>
@@ -59,7 +80,6 @@ const ClosetForm = ({onSave}) => {
         <button type="submit">Submit</button>
         </form>
     );
-};
-
+  }
 
 export default ClosetForm;
