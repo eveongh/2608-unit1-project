@@ -5,7 +5,10 @@ import {useState} from 'react';
 const rowItems = ['Top', 'Bottom', 'Shoes'];
 
 const OutfitPage = ({items, onAddOutfit}) => {
-    const [selected] = useState({Top: 0, Bottom: 0, Shoes:0});
+    const [selected, setSelected] = useState({
+        Top:0,
+        Bottom:0,
+        Shoes:0});
     const [notice, setNotice] = useState(''); //msg after saving an outfit
 
     //organizing items by category 
@@ -28,6 +31,28 @@ const OutfitPage = ({items, onAddOutfit}) => {
         setNotice('Outfit saved');
     }
 
+    //move function
+    const moveBy = (category, direction) => {
+        const list = itemsIn(category);
+       
+        if (list.length === 0) return;
+
+        setSelected((prev) => {
+            let newIndex = prev[category] + direction; 
+            if (newIndex < 0) {
+                newIndex = list.length -1; 
+            }
+            if (newIndex >= list.length){
+                newIndex = 0;
+            }
+
+            return {
+            ...prev, 
+            [category]: newIndex,
+            };
+        });
+    }
+
     return (
         <div>
             <h1>Outfits</h1>
@@ -41,8 +66,7 @@ const OutfitPage = ({items, onAddOutfit}) => {
                     <div key={category}> {/*To fix key warning in browser*/}
                         <h2>{category}</h2>
 
-                        <button type="button" aria-label={`Previous ${category}`}>Button left</button>
-
+                        <button type="button" aria-label={`Previous ${category}`} onClick={()=>moveBy(category,-1)}>Button left</button>
                         {item ? (
                         <>
                             <img src = {item.imageSrc} alt = {item.name || item.category} /> 
@@ -50,8 +74,7 @@ const OutfitPage = ({items, onAddOutfit}) => {
                         </> ) : (
                             <span>No {category} yet.</span>
                         )}
-
-                        <button type="button" aria-label={`Previous ${category}`}>Button right</button>
+                        <button type="button" aria-label={`Next ${category}`} onClick={()=>moveBy(category,+1)}>Button right</button>
                     </div>
                 )
             })}
