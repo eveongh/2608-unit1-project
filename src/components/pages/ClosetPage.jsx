@@ -47,4 +47,4 @@ export default ClosetPage;
     //TODO #3B: Make it so whatever is uploaded to the form displays on this page
     //TODO #3C: Add navigation arrows
     //TODO #3C: Add search and filtering 
-    //TODO #3D: Add JS validation to form so users can only upload images!
+    //TODO #3D: Add JS validation to form so users can only upload images! 

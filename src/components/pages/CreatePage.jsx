@@ -1,9 +1,55 @@
-const CreatePage = () => {
+import {useState} from 'react';
+//don't need to import closet items from closetpage, bc it should be in App.jsx
+
+//three rows in order: top, bottom, shoes
+const rowItems = ['Top', 'Bottom', 'Shoes'];
+
+const CreatePage = ({items}) => {
+    const [selected] = useState({Top: 0, Bottom: 0, Shoes:0});
+
+    //organizing items by category 
+    const itemsIn = (category) => items.filter((item) => item.category === category);
+
+    //to show item in the row
+    const showItem = (category) => {
+        const list = itemsIn(category);
+        //if no item for that category is available
+        if (list.length === 0) return null;
+        return list[selected[category]];
+    };
+
     return (
         <div>
-            <h1>This is the create page</h1>
+            <h1>Outfit creator</h1>
+
+            {rowItems.map((category) => {
+                const item = showItem(category);
+                return (
+                    <div>
+                        <h2>{category}</h2>
+
+                        <button type="button" aria-label={`Previous ${category}`}>Button left</button>
+
+                        {item ? (
+                        <>
+                            <img src = {item.imageSrc} alt = {item.name || item.category} /> 
+                            <span>{item.name || item.category}</span>
+                        </> ) : (
+                            <span>No {category} yet.</span>
+                        )}
+
+                        <button type="button" aria-label={`Previous ${category}`}>Button right</button>
+                    </div>
+                )
+            })}
         </div>
     ) 
 }
 
 export default CreatePage;
+
+
+//TODO #4: CREATE AN OUTFIT PAGE
+    //TODO #4A: This page should pull items from the closet
+    //TODO #4B: Users should be able to click on buttons to navigate through closet items. Will need to create rows for which item of the outfit is showing. 
+    //TODO #4C: Save outfit feature 
