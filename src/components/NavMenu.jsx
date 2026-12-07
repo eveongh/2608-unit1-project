@@ -14,7 +14,7 @@ const NavMenu = ( )=>{
                     <Link to="/closet">Closet</Link>
                 </li>
                 <li>
-                    <Link to="/create">Create</Link>
+                    <Link to="/outfits">Outfits</Link>
                 </li>
             </ul>
         </nav>

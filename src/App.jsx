@@ -2,7 +2,7 @@ import './App.css';
 import {Navigate, Routes, Route} from 'react-router';
 import AboutPage from './components/pages/AboutPage';
 import ClosetPage from './components/pages/ClosetPage';
-import CreatePage from './components/pages/CreatePage';
+import OutfitPage from './components/pages/OutfitPage';
 import HomePage from './components/pages/HomePage';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -93,7 +93,7 @@ useEffect(() => {
           onUpdateItem={updateItem}
           onDeleteItem={deleteItem}
           onDeleteOutfit={deleteOutfit}/>} />
-        <Route path="/create" element={<CreatePage 
+        <Route path="/Outfits" element={<OutfitPage 
           items={items}
           onAddOutfit={addOutfit}/>} />
         <Route path="*" element={<Navigate to="/" />} /> {/*Redirects back to homepage */}

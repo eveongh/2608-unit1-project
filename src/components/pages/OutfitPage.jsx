@@ -4,7 +4,7 @@ import {useState} from 'react';
 //three rows in order: top, bottom, shoes
 const rowItems = ['Top', 'Bottom', 'Shoes'];
 
-const CreatePage = ({items, onAddOutfit}) => {
+const OutfitPage = ({items, onAddOutfit}) => {
     const [selected] = useState({Top: 0, Bottom: 0, Shoes:0});
     const [notice, setNotice] = useState(''); //msg after saving an outfit
 
@@ -30,7 +30,10 @@ const CreatePage = ({items, onAddOutfit}) => {
 
     return (
         <div>
-            <h1>Outfit creator</h1>
+            <h1>Outfits</h1>
+
+            <div>
+            <h2>Create an outfit</h2>
 
             {rowItems.map((category) => {
                 const item = showItem(category);
@@ -53,16 +56,16 @@ const CreatePage = ({items, onAddOutfit}) => {
                 )
             })}
             
-            <div>
-                <button type="button" onClick={handleSaveOutfit}>Save</button> 
-                {notice && <p role="status">{notice}</p>}
-            </div> 
-
+                <div>
+                    <button type="button" onClick={handleSaveOutfit}>Save</button> 
+                    {notice && <p role="status">{notice}</p>}
+                </div> 
+            </div>
         </div>
     ) 
 }
 
-export default CreatePage;
+export default OutfitPage;
 
 
 //TODO #4: CREATE AN OUTFIT PAGE
