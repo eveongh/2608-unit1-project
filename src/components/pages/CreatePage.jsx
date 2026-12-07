@@ -4,8 +4,9 @@ import {useState} from 'react';
 //three rows in order: top, bottom, shoes
 const rowItems = ['Top', 'Bottom', 'Shoes'];
 
-const CreatePage = ({items}) => {
+const CreatePage = ({items, onAddOutfit}) => {
     const [selected] = useState({Top: 0, Bottom: 0, Shoes:0});
+    const [notice, setNotice] = useState(''); //msg after saving an outfit
 
     //organizing items by category 
     const itemsIn = (category) => items.filter((item) => item.category === category);
@@ -18,6 +19,15 @@ const CreatePage = ({items}) => {
         return list[selected[category]];
     };
 
+    const handleSaveOutfit = () => {
+        const chosen = rowItems.map(showItem); 
+        if (chosen.includes(null)) {
+            setNotice(`Please add some items first`)
+        }
+        onAddOutfit({itemIds: chosen.map((item)=>item.id) }) //this will save just the IDs
+        setNotice('Outfit saved');
+    }
+
     return (
         <div>
             <h1>Outfit creator</h1>
@@ -25,7 +35,7 @@ const CreatePage = ({items}) => {
             {rowItems.map((category) => {
                 const item = showItem(category);
                 return (
-                    <div>
+                    <div key={category}> {/*To fix key warning in browser*/}
                         <h2>{category}</h2>
 
                         <button type="button" aria-label={`Previous ${category}`}>Button left</button>
@@ -42,6 +52,12 @@ const CreatePage = ({items}) => {
                     </div>
                 )
             })}
+            
+            <div>
+                <button type="button" onClick={handleSaveOutfit}>Save</button> 
+                {notice && <p role="status">{notice}</p>}
+            </div> 
+
         </div>
     ) 
 }
