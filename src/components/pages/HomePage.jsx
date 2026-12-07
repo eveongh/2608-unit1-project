@@ -10,7 +10,7 @@ if (outfits.length ===0) {
     return (
         <div> 
             {/* Need to fix: does not show this message, despite not having anything*/}
-            <h1>Today's recommendation</h1>
+            <h1>Home</h1>
             <p>Nothing's saved yet. Try <Link to="/outfit">adding something</Link> first.</p>
         </div>
     )
