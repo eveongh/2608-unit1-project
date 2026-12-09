@@ -44,16 +44,6 @@ const nextOutfit =()=>{
                 <button type="button" onClick={nextOutfit}>Next</button>
             </ul>
 
-            <h2>Previously created</h2>
-            <form id="searchbar">
-                <fieldset>
-                    <label htmlFor="searchbar">Search: </label>
-                    <input type="text" id = "searchbar" />
-                </fieldset>
-            </form>
-
-            <button>Open saved</button>
-
         </div>
     ) 
 }
