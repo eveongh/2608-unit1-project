@@ -30,13 +30,13 @@ const nextOutfit =()=>{
 
     return (
         <div>
-            <h1>Today's recommendation</h1>
+            <h1>Welcome</h1>
             <p>Placeholder text</p>
 
             <ul>
                 <button type="button" onClick={previousOutfit}>Prev</button>
                 {outfitItems.map((item)=> (
-                    <li key={item.id}>
+                    <li key={item.id} className="item-card">
                         <img src={item.imageSrc} alt={item.name || item.category}/>
                         <span>{item.name || item.category}</span>
                     </li>

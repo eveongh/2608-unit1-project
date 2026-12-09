@@ -1,5 +1,67 @@
+:root {
+    --main-bg-color: #f7f4ee;
+    --main-text-color: #2b2b2b;
+    --hover-color: #5c715e;
+    --wood-color: #a67c52;
+}
+
+body {
+    font-family: "Lato", Arial, sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: "Lora", Georgia, serif; 
+}
+
 /* images uploaded were too large. this makes it so they don't take over the page */
 img {
     max-width: 200px; 
     height: auto;
 }
+
+.item-grid {
+    display:grid; 
+    justify-content: start;
+    align-content: center;
+    list-style: none;
+    border: 2px solid #333333;
+}
+
+.item-card {
+    border: 2px solid blue; 
+}
+
+nav ul {
+    display: flex; 
+    justify-content: center; 
+    gap: 25px;
+    padding: 12px;
+    background-color: #ddeedf;
+    list-style: none; 
+}
+
+nav a {
+    color: --main-text-color;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: 0.25s ease;
+}
+
+button {
+    background-color: var(--main-bg-color);
+    color: var(--main-text-color);
+    cursor: pointer;
+    font-family: inherit; 
+}
+
+button:hover {
+    background-color: var(--hover-color)
+}
+
+nav a:hover{
+    background-color:transparent;
+    color:var(--hover-color);
+    text-decoration:underline;
+}
+
