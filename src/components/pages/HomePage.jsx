@@ -11,7 +11,7 @@ if (outfits.length ===0) {
         <div> 
             {/* Need to fix: does not show this message, despite not having anything*/}
             <h1>Home</h1>
-            <p>Nothing's saved yet. Try <Link to="/outfit">adding something</Link> first.</p>
+            <p>Nothing's saved yet. Try <Link to="/outfit">adding something first.</Link></p>
         </div>
     )
 }
@@ -30,7 +30,7 @@ const nextOutfit =()=>{
 
     return (
         <div>
-            <h1>Today's recommendation</h1>
+            <h1>Homepage</h1>
             <p>Placeholder text</p>
 
             <ul>
@@ -43,6 +43,17 @@ const nextOutfit =()=>{
                 ))}
                 <button type="button" onClick={nextOutfit}>Next</button>
             </ul>
+
+            <h2>Previously created</h2>
+            <form id="searchbar">
+                <fieldset>
+                    <label htmlFor="searchbar">Search: </label>
+                    <input type="text" id = "searchbar" />
+                </fieldset>
+            </form>
+
+            <button>Open saved</button>
+
         </div>
     ) 
 }

@@ -48,6 +48,15 @@ const ClosetForm = ({onSave}) => {
   }
 
     return (
+      <>
+      
+        <form id="searchbar">
+          <fieldset>
+              <label htmlFor="searchbar">Search: </label>
+          <input type="text" id = "searchbar" />
+          </fieldset>
+        </form>
+
         <form onSubmit = {handleSubmit} noValidate>
         <fieldset>
           <label htmlFor="image-upload">Add an item: </label>
@@ -79,6 +88,7 @@ const ClosetForm = ({onSave}) => {
         </fieldset>
         <button type="submit">Submit</button>
         </form>
+      </>
     );
   }
 
