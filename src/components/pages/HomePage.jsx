@@ -33,16 +33,18 @@ const nextOutfit =()=>{
             <h1>Welcome</h1>
             <p>Placeholder text</p>
 
-            <ul>
-                <button type="button" onClick={previousOutfit}>Prev</button>
+        <div className="outfit-carousel">
+            <ul className="outfit-list">
+                <button type="button" onClick={previousOutfit} className="home-nav">Prev</button>
                 {outfitItems.map((item)=> (
                     <li key={item.id} className="item-card">
                         <img src={item.imageSrc} alt={item.name || item.category}/>
                         <span>{item.name || item.category}</span>
                     </li>
                 ))}
-                <button type="button" onClick={nextOutfit}>Next</button>
+                <button type="button" onClick={nextOutfit} className="home-nav">Next</button>
             </ul>
+        </div>
         </div>
     ) 
 }
@@ -52,6 +54,4 @@ export default HomePage;
 //TODO #5: Homepage
     //TODO #5A: Display outfits (randomized)
     //TODO #5B: Arrow buttons to navigate between saved outfits (up to 3 recs)
-    //TODO #5C: Randomize button
-    //TODO #5D (OPT): Weather? 
     //FIX #5A: Need to add limit. It goes on forever without it. 
