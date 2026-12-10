@@ -93,7 +93,7 @@ useEffect(() => {
           onUpdateItem={updateItem}
           onDeleteItem={deleteItem}
           onDeleteOutfit={deleteOutfit}/>} />
-        <Route path="/Outfits" element={<OutfitPage 
+        <Route path="/outfits" element={<OutfitPage 
           items={items}
           onAddOutfit={addOutfit}/>} />
         <Route path="*" element={<Navigate to="/" />} /> {/*Redirects back to homepage */}

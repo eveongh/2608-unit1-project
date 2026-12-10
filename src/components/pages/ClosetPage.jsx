@@ -30,7 +30,7 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
             ):(
                 <ul className="item-grid">
                     {items.map((item)=>(
-                        <li key={items.id} className="item-list">
+                        <li key={item.id} className="item-list">
                              {item.imageSrc && <img src={item.imageSrc} alt = {item.name || item.category} />}
                             <strong>{item.name || item.category}</strong>
                             <button type="button" onClick={() => handleDelete(item)}>Delete</button>
