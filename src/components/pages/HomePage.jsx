@@ -37,8 +37,8 @@ const nextOutfit =()=>{
 }
 
     return (
-        <div>
-            <h1>Today's recommendation</h1>
+    <div>
+            <h1>Welcome</h1>
             <p>Placeholder text</p>
 
         <div className="outfit-carousel">
@@ -52,9 +52,8 @@ const nextOutfit =()=>{
                 ))}
                 <button type="button" onClick={nextOutfit} className="home-nav">Next</button>
             </ul>
-
         </div>
-        </div>
+    s</div>
     ) 
 }
 

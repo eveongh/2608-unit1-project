@@ -47,6 +47,13 @@ const ClosetForm = ({onSave}) => {
     e.target.reset();
   }
 
+  //clear button
+  const handleClear = () =>{
+    setName('');
+    setCategory('');
+    setImageSrc('');
+    }
+
     return (
       <>
       
@@ -87,6 +94,7 @@ const ClosetForm = ({onSave}) => {
               {errors.category && <p role="alert">{errors.category}</p>}
         </fieldset>
         <button type="submit">Submit</button>
+        <button type="button" onClick ={handleClear}>Clear</button>
         </form>
       </>
     );
