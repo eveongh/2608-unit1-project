@@ -5,7 +5,7 @@ const Footer = () => {
         <footer>
             <div>
                 <a 
-                href = "https://github.com/evenongh"
+                href = "https://github.com/eveongh"
                 target="_blank"
                 rel="noopener noreffer"
                 >

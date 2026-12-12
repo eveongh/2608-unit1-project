@@ -8,8 +8,7 @@ const savedOutfits = outfits.filter((outfit) =>
   (outfit.itemIds || []).some((id) => items.some((item) => item.id === id))
 );
 
-
-//randomize outfit on rfresh
+//randomize outfit on refresh
 const [index, setIndex] = useState(()=>Math.floor(Math.random()*savedOutfits.length));
 
 //in case there's nothing to show yet
@@ -26,7 +25,7 @@ if (savedOutfits.length === 0) {
 const outfit = savedOutfits.length > 0 ? savedOutfits[index % savedOutfits.length] : null;
 const outfitItems = (outfit?.itemIds || []).map((id)=>items.find((item)=>item.id ===id)).filter(Boolean);
 
-
+//for prev and next buttons
 const previousOutfit =()=> {
     setIndex((prev)=>
     prev===0?savedOutfits.length-1:prev-1);
@@ -41,6 +40,7 @@ const nextOutfit =()=>{
             <h1>Welcome</h1>
             <p>Placeholder text</p>
 
+        {/*carousel*/}
         <div className="outfit-carousel">
             <ul className="outfit-list">
                 <button type="button" onClick={previousOutfit} className="home-nav">Prev</button>
@@ -61,5 +61,5 @@ export default HomePage;
 
 //TODO #5: Homepage
     //TODO #5A: Display outfits (randomized)
-    //TODO #5B: Arrow buttons to navigate between saved outfits (up to 3 recs)
+    //TODO #5B: Arrow buttons to navigate between saved outfits
     //FIX #5A: Need to add limit. It goes on forever without it. 

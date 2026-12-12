@@ -1,10 +1,22 @@
 :root {
-    --main-bg-color: #f2f9f1;
+    --main-bg-color: #fafafa;
     --nav-color: #ddeedf;
     --border-color: #b6cdbd;
     --hover-color: #5c715e;
     --main-text-color:#2b2b2b;
     --error-color:#b42318;
+}
+
+a,
+a:visited,
+a:active {
+    color: var(--main-text-color);
+    text-decoration: none;
+}
+
+a:hover {
+    color:var(--hover-color);
+    text-decoration:underline;
 }
 
 body {
@@ -17,23 +29,26 @@ h1, h2, h3 {
     font-family: "Lora", Georgia, serif; 
 }
 
-/* images uploaded were too large. this makes it so they don't take over the page */
-img {
-    max-width: 200px; 
-    height: auto;
+form img {
+    width: 200px;
+    height: 200px;
 }
 
 .item-grid img {
-    max-width: 100%;
-}
+    max-width: 200px;
+    height: 180px; 
+    display: block;
+    margin: 0 auto 8px;
+} 
 
 .item-grid {
     display:grid; 
     justify-content: start;
     align-content: center;
     list-style: none;
-    grid-template-columns: repeat(2,1fr);
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, 220px);
+    gap: 16px;
+    padding: 0px;
 }
 
 .item-list,
