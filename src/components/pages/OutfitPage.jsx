@@ -1,5 +1,6 @@
 import {useState} from 'react';
 //don't need to import closet items from closetpage, bc it should be in App.jsx
+import {Link} from 'react-router';
 
 //three rows in order: top, bottom, shoes
 const rowItems = ['Top', 'Bottom', 'Shoes'];
@@ -54,10 +55,21 @@ const OutfitPage = ({items, onAddOutfit}) => {
         });
     }
 
+
+    if (items.length === 0) {
+        return (
+        <div>
+            <h1>Outfits</h1>
+            <p>
+                Your closet is empty. Try <Link to='/closet'>adding some items first</Link>
+             </p>
+        </div>
+        );
+    }
+
     return (
         <div>
             <h1>Outfits</h1>
-
             <div>
             <h2>Create an outfit</h2>
 
@@ -73,7 +85,7 @@ const OutfitPage = ({items, onAddOutfit}) => {
                             <img src = {item.imageSrc} alt = {item.name || item.category} /> 
                             <span>{item.name || item.category}</span>
                         </> ) : (
-                            <span>No {category} yet.</span>
+                            <span>Nothing added yet.</span>
                         )}
                         <button type="button" aria-label={`Next ${category}`} onClick={()=>moveBy(category,+1)}>Button right</button>
                     </div>
@@ -88,7 +100,6 @@ const OutfitPage = ({items, onAddOutfit}) => {
         </div>
     ) 
 }
-
 export default OutfitPage;
 
 

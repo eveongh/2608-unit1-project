@@ -20,7 +20,7 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
 
     //needs to filter search results
     const filteredItems = items.filter((item) =>
-    (item.name || item.category)
+    `${item.name ||''} ${item.category ||''}`
         .toLowerCase()
         .includes(search.toLowerCase())
     );
@@ -59,7 +59,8 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
                     {filteredItems.map((item)=>(
                         <li key={item.id} className="item-list">
                              {item.imageSrc && <img src={item.imageSrc} alt = {item.name || item.category} />}
-                            <strong>{item.name || item.category}</strong>
+                            <strong>{item.name}</strong>
+                            <p>{item.category}</p>
                             <button type="button" onClick={() => handleDelete(item)}>Delete</button>
                         </li>
                     ))}

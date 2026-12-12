@@ -17,7 +17,7 @@ if (savedOutfits.length === 0) {
     return (
         <div> 
             <h1>Home</h1>
-            <p>Nothing's saved yet. Try <Link to="/outfits">adding something first.</Link></p>
+            <p>Nothing's saved yet. Try <Link to="/outfits"> making something first.</Link></p>
         </div>
     )
 }
