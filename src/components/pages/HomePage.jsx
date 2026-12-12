@@ -9,7 +9,7 @@ const savedOutfits = outfits.filter((outfit) =>
 );
 
 
-//randomize outfit
+//randomize outfit on rfresh
 const [index, setIndex] = useState(()=>Math.floor(Math.random()*savedOutfits.length));
 
 //in case there's nothing to show yet
