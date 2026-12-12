@@ -26,6 +26,7 @@ const OutfitPage = ({items, onAddOutfit}) => {
         const chosen = rowItems.map(showItem); 
         if (chosen.includes(null)) {
             setNotice(`Please add some items first`)
+            return;
         }
         onAddOutfit({itemIds: chosen.map((item)=>item.id) }) //this will save just the IDs
         setNotice('Outfit saved');

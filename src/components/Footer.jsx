@@ -2,7 +2,7 @@ const Footer = () => {
     return (
         <footer>
             <div>
-                <em>&copy; Created by Holly for LaunchCode 2026</em>
+                <em>&copy; Created for LaunchCode 2026</em>
             </div>
         </footer>
     );

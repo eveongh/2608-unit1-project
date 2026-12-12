@@ -19,16 +19,18 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
     return (
         <div>
             <h1>My Closet</h1>
-            <ClosetForm onSave={handleSave} />
-            {notice && <p role="status">{notice}</p>}
+
+          <label>Search: </label>
+          <input type="text" id="searchbar"/>
+          <button>Search</button>
 
             <h2>Your items</h2>
             {items.length ===0?(
                 <p> Your closet is empty. Add your first item.</p>
             ):(
-                <ul>
+                <ul className="item-grid">
                     {items.map((item)=>(
-                        <li key={items.id}>
+                        <li key={item.id} className="item-list">
                              {item.imageSrc && <img src={item.imageSrc} alt = {item.name || item.category} />}
                             <strong>{item.name || item.category}</strong>
                             <button type="button" onClick={() => handleDelete(item)}>Delete</button>
@@ -36,6 +38,10 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
                     ))}
                 </ul>
             )}
+
+            <ClosetForm onSave={handleSave} />
+            {notice && <p role="status">{notice}</p>}
+
         </div>
     ); 
 };

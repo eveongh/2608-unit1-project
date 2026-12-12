@@ -2,48 +2,58 @@ import {useState} from 'react'; //where outfits will get imported from App.jsx
 import {Link} from 'react-router';
 
 const HomePage = ({items, outfits}) => {
-//randomize outfit
-const [index, setIndex] = useState(()=>Math.floor(Math.random()*outfits.length));
+
+//only keeps outfits that still have at least one item saved in the closet
+const savedOutfits = outfits.filter((outfit) =>
+  (outfit.itemIds || []).some((id) => items.some((item) => item.id === id))
+);
+
+
+//randomize outfit on rfresh
+const [index, setIndex] = useState(()=>Math.floor(Math.random()*savedOutfits.length));
 
 //in case there's nothing to show yet
-if (outfits.length ===0) {
+if (savedOutfits.length === 0) {
     return (
         <div> 
-            {/* Need to fix: does not show this message, despite not having anything*/}
             <h1>Home</h1>
-            <p>Nothing's saved yet. Try <Link to="/outfit">adding something first.</Link></p>
+            <p>Nothing's saved yet. Try <Link to="/outfits">adding something first.</Link></p>
         </div>
     )
 }
 
-const outfit = outfits[index  % outfits.length];
-const outfitItems = outfit.itemIds.map((id)=>items.find((item)=>item.id ===id)).filter(Boolean);
+// pick from filtered list. the ? : is a backup guard for an empty list.
+const outfit = savedOutfits.length > 0 ? savedOutfits[index % savedOutfits.length] : null;
+const outfitItems = (outfit?.itemIds || []).map((id)=>items.find((item)=>item.id ===id)).filter(Boolean);
+
 
 const previousOutfit =()=> {
     setIndex((prev)=>
-    prev===0?outfits.length-1:prev-1);
+    prev===0?savedOutfits.length-1:prev-1);
 }
 
 const nextOutfit =()=>{
-    setIndex((prev)=>(prev+1)%outfits.length)
+    setIndex((prev)=>(prev+1)%savedOutfits.length)
 }
 
     return (
         <div>
-            <h1>Homepage</h1>
+            <h1>Today's recommendation</h1>
             <p>Placeholder text</p>
 
-            <ul>
-                <button type="button" onClick={previousOutfit}>Prev</button>
+        <div className="outfit-carousel">
+            <ul className="outfit-list">
+                <button type="button" onClick={previousOutfit} className="home-nav">Prev</button>
                 {outfitItems.map((item)=> (
-                    <li key={item.id}>
+                    <li key={item.id} className="item-card">
                         <img src={item.imageSrc} alt={item.name || item.category}/>
                         <span>{item.name || item.category}</span>
                     </li>
                 ))}
-                <button type="button" onClick={nextOutfit}>Next</button>
+                <button type="button" onClick={nextOutfit} className="home-nav">Next</button>
             </ul>
 
+        </div>
         </div>
     ) 
 }
@@ -53,6 +63,4 @@ export default HomePage;
 //TODO #5: Homepage
     //TODO #5A: Display outfits (randomized)
     //TODO #5B: Arrow buttons to navigate between saved outfits (up to 3 recs)
-    //TODO #5C: Randomize button
-    //TODO #5D (OPT): Weather? 
     //FIX #5A: Need to add limit. It goes on forever without it. 
