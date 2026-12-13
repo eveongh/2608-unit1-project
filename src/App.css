@@ -313,6 +313,7 @@ fieldset {
 
 /*BREAK POINTS*/
 
+/*small screens like phones*/
 @media (max-width:600px) {
     header {
         flex-direction: column; 
@@ -334,6 +335,36 @@ fieldset {
     .create-section img {
         width: 130px;
         height: 130px;
+    }
+
+    .closet-form,
+    .about-card {
+        padding: 1.25rem;
+    }
+}
+
+/*laptops,pc,etc*/
+@media (max-width:900px) {
+    header {
+        flex-direction: column; 
+    }
+
+    nav ul{
+        flex-wrap: nowrap;
+        gap: 4px;
+        padding: 0;
+    }
+
+    .item-grid {
+        grid-template-columns: repeat(3,1fr);
+        gap:10px;
+    }
+
+    .item-grid img,
+    .outfit-list img,
+    .create-section img {
+        width: 160px;
+        height: 160px;
     }
 
     .closet-form,
