@@ -27,13 +27,15 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
 
     return (
         <div>
-            <h1>Closet</h1>
+            <h1 id="closet-top">Closet</h1>
                 <div className = "about-card">
                 <p>Here you can upload and save items from your closet</p>
                 </div>
 
             {/*SearchBar component*/}
             <SearchBar onSearch={setSearch} />
+
+            <a href="#add-item" className="btn">Create new</a>
 
         <div>
              <h2>Your items</h2>
@@ -54,7 +56,7 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
                             <p id="item-category">{item.category}</p>
                             </div>
 
-                            <button type="button" className="btn" onClick={()=> handleDelete(item.id)}>Delete</button>
+                            <button type="button" className="btn" onClick={()=> handleDelete(item)}>Delete</button>
 
                         </li>
                     ))}
@@ -62,9 +64,12 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
             )}
         </div>
 
-        <div className="closet-form">
+        <div className="closet-form" id="add-item">
             <ClosetForm onSave={handleSave} />
         </div>
+            <div>
+                <a href="#closet-top" className="btn">Back to top</a>
+            </div>
         </div>
     ); 
 };

@@ -12,7 +12,7 @@ const SearchBar = ({onSearch}) => {
     //to empty search box and show everything again
     const handleClear = () =>{
         setQuery('');
-        setSearch('');
+        onSearch('');
     }
 
     return (

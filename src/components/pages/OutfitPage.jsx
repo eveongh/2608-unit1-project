@@ -97,10 +97,9 @@ const OutfitPage = ({items, onAddOutfit}) => {
                         <button type="button" aria-label={`Previous ${category}`} onClick={()=>moveBy(category,-1)}className="btn">Button left</button>
                        
                         {item && <img src={item.imageSrc} alt={item.name || item.category} />}
-                        {item && <span>{item.name}</span>}
                         {!item && <span>Nothing added yet</span>}
 
-                        <button type="button" aria-label={`Next ${category}`} onClick={()=>moveBy(category,+1)}className="btn">Button right</button>
+                        <button type="button" onClick={()=>moveBy(category,+1)}className="btn">Button right</button>
                     </div>
                 );
             })}

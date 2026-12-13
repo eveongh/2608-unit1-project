@@ -13,7 +13,7 @@ const ClosetForm = ({onSave}) => {
     if(!file) return; 
 
   //bc we are using local storage, image needs to be turned into text (Base64)
-  const reader=newFileReader();
+  const reader= new FileReader();
   //when the reader finishes, save the text as the image
   reader.onload=()=> {
     setImageSrc(reader.result);

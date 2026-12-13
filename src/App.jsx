@@ -17,6 +17,7 @@ const loadList = (key) => {
   } catch {
     return [];
   }
+  return [];
 };
 
 function App() {
@@ -49,16 +50,15 @@ useEffect(() => {
     setItems(newItems);
   }
 
-  //this updates the item
-  const updateItem = (id, fields) => {
-    setStorageError('');
-    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, ...fields } : item)));
-  };
-
   //function to delete items from the closet 
   const deleteItem = (id) => {
-    //.filter() goes through every item in the existing array, only keeps the items that do not match the ID we are trying to delete
-    setItems(items.filter((item) => item.id !==id)); 
+    const newItems = [];
+    for (let i=0; i<items.length;i++) {
+      if (items[i].id !==id) {
+        newItems.push(items[i]);
+      }
+    }
+    setItems(newItems);
   };
 
 //saves outfits to a list when this is activated 
@@ -73,7 +73,7 @@ const addOutfit = (itemIds) => {
   }
 
   newOutfits.push(newOutfit); 
-  setOutfits(newOutfit);
+  setOutfits(newOutfits);
 }
 
   
