@@ -75,7 +75,6 @@ const addOutfit = (itemIds) => {
   newOutfits.push(newOutfit); 
   setOutfits(newOutfits);
 }
-
   
   return (
     <div>
