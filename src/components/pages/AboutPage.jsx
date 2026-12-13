@@ -3,10 +3,7 @@ const AboutPage = () => {
         <div>
             <h1>About</h1>
             <div className="aboutpage-card">
-            <p>
                 <h2>Hello!</h2> This is a project built in React. Use this app to help you organize your closet and create outfits from what you already own. 
-            </p>
-            <p>
                 <h3>What can you do?</h3>
                 <ul className="about-list">
                     <li>
@@ -22,7 +19,6 @@ const AboutPage = () => {
                         Roll the dice on the homepage for randomized suggestions
                     </li>
                 </ul>
-            </p>
             <p>
                 See my other projects on my <a href="https://github.com/eveongh" target="_blank" rel="noopener noreferrer">GitHub</a>
             </p>

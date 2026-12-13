@@ -7,7 +7,7 @@ const Footer = () => {
                 <a 
                 href = "https://github.com/eveongh"
                 target="_blank"
-                rel="noopener noreffer"
+                rel="noopener noreferrer"
                 >
                     <img
                     src={githubIcon}
