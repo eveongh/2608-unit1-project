@@ -30,6 +30,11 @@ useEffect(() => {
   localStorage.setItem(OUTFITS_KEY, JSON.stringify(outfits));
 }, [outfits]);
 
+//saves items to localStorage
+useEffect(()=> {
+localStorage.setItem(ITEMS_KEY, JSON.stringify(items));
+}, [items]);
+
 //attaching name, ID, categ, image to new item
   const addItem = (fields) => {
     const newItem = {
