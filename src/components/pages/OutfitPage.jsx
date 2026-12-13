@@ -1,6 +1,7 @@
 import {useState} from 'react';
 //don't need to import closet items from closetpage, bc it should be in App.jsx
 import {Link} from 'react-router';
+import AlertModal from '../AlertModal';
 
 //three rows in order: top, bottom, shoes
 const rowItems = ['Top', 'Bottom', 'Shoes'];
@@ -24,11 +25,7 @@ const OutfitPage = ({items, onAddOutfit}) => {
     };
 
     const handleSaveOutfit = () => {
-        const chosen = rowItems.map(showItem); 
-        if (chosen.includes(null)) {
-            setNotice(`Please add some items first`)
-            return;
-        }
+        const chosen = rowItems.map(showItem).filter(Boolean); 
         onAddOutfit({itemIds: chosen.map((item)=>item.id) }) //this will save just the IDs
         setNotice('Outfit saved');
     }
@@ -55,7 +52,6 @@ const OutfitPage = ({items, onAddOutfit}) => {
         });
     }
 
-
     if (items.length === 0) {
         return (
         <div>
@@ -70,20 +66,26 @@ const OutfitPage = ({items, onAddOutfit}) => {
     return (
         <div>
             <h1>Outfits</h1>
+            <div className = "about-card">
+            <p>Here you can create outfits from the items you saved. </p>
+            </div>
+           
             <div>
-            <h2>Create an outfit</h2>
+            <h2>Create</h2>
+             <AlertModal message={notice} onClose={()=>setNotice('')}/>
 
+            <div className="create-section">
             {rowItems.map((category) => {
                 const item = showItem(category);
                 return (
-                    <div key={category}> {/*To fix key warning in browser*/}
+                    <div key={category}> 
                         <h2>{category}</h2>
 
                         <button type="button" aria-label={`Previous ${category}`} onClick={()=>moveBy(category,-1)}>Button left</button>
                         {item ? (
                         <>
                             <img src = {item.imageSrc} alt = {item.name || item.category} /> 
-                            <span>{item.name || item.category}</span>
+                            <span>{item.name}</span>
                         </> ) : (
                             <span>Nothing added yet.</span>
                         )}
@@ -91,10 +93,10 @@ const OutfitPage = ({items, onAddOutfit}) => {
                     </div>
                 )
             })}
+            </div>
             
                 <div>
                     <button type="button" onClick={handleSaveOutfit}>Save</button> 
-                    {notice && <p role="status">{notice}</p>}
                 </div> 
             </div>
         </div>

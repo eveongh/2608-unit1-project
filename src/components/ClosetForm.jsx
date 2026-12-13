@@ -57,33 +57,25 @@ const ClosetForm = ({onSave}) => {
     return (
       <>
       
-        <form id="searchbar">
-          <fieldset>
-              <label htmlFor="searchbar">Search: </label>
-          <input type="text" id = "searchbar" />
-          </fieldset>
-        </form>
-
         <form onSubmit = {handleSubmit} noValidate>
         <fieldset>
-          <label htmlFor="image-upload">Add an item: </label>
+          <label>Add an item (Required): </label>
           <input type="file" id="image-upload" accept="image/*"
         onChange = {handleImageChange}/> 
         {imageSrc && <img src ={imageSrc} alt = "preview"/>}
         {errors.image && <p role = "alert">{errors.image}</p>}
         </fieldset>
         <fieldset>
-          <label htmlFor="itemname">Item name: </label>
+          <label>Item name: </label>
           <input type="text" placeholder="Optional" id = "itemname" value = {name} onChange = {(e) => setName (e.target.value)}/>
           {errors.name && <p role = "alert">{errors.name}</p>}
         </fieldset>
         <fieldset>
-            <legend>Category (Required)</legend>
+            <legend>Category (Required): </legend>
             {CATEGORIES.map((cat)=>(
               <span key={cat}>
                 <input
                   type="radio"
-                  id={cat.toLowerCase()}
                   name="category"
                   value={cat}
                   checked={category === cat}

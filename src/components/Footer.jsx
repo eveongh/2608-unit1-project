@@ -15,7 +15,7 @@ const Footer = () => {
                     width = "20"
                     height = "20"
                     />
-                     My GitHub
+                    GitHub
                 </a>
             </div>
         </footer>

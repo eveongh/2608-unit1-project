@@ -16,6 +16,9 @@ if (savedOutfits.length === 0) {
     return (
         <div> 
             <h1>Home</h1>
+            <div className = "about-card">
+                <p>Here you can view outfits you created.</p>
+            </div>
             <p>Nothing's saved yet. Try <Link to="/outfits"> making something first.</Link></p>
         </div>
     )
@@ -37,9 +40,10 @@ const nextOutfit =()=>{
 
     return (
     <div>
-            <h1>Welcome</h1>
-            <p>Placeholder text</p>
-
+        <h1>Home</h1>
+        <div className = "about-card">
+        <p>Here you can view outfits you created.</p>
+        </div>
         {/*carousel*/}
         <div className="outfit-carousel">
             <ul className="outfit-list">
@@ -47,7 +51,7 @@ const nextOutfit =()=>{
                 {outfitItems.map((item)=> (
                     <li key={item.id} className="item-card">
                         <img src={item.imageSrc} alt={item.name || item.category}/>
-                        <span>{item.name || item.category}</span>
+                        <span>{item.name}</span>
                     </li>
                 ))}
                 <button type="button" onClick={nextOutfit} className="home-nav">Next</button>

@@ -1,4 +1,4 @@
-export const CATEGORIES = ['Top', 'Bottom', 'Shoes', 'Outerwear', 'Accessories'];
+export const CATEGORIES = ['Top', 'Bottom', 'Shoes'];
 export const ITEMS_KEY = 'closet-items';
 export const OUTFITS_KEY = 'closet-outfits';
 export const MAX_NAME_LENGTH = 25;

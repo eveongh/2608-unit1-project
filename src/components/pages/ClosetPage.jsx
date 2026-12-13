@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import ClosetForm from "../ClosetForm";
+import AlertModal from '../AlertModal';
 
 const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
     const [notice, setNotice] = useState('');
@@ -9,13 +10,13 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
     //confirmation msg that user upload was successful 
     const handleSave= (fields) => {
         onAddItem(fields);
-        setNotice(`Added "${fields.name || fields.category}" to your closet.`);
+        setNotice(`Added new item to your closet.`);
     };
 
     //delete
     const handleDelete = (item) => {
         onDeleteItem(item.id);
-        setNotice(`Deleted ${item.name||item.category}`);
+        setNotice(`Deleted item from your closet`);
     }
 
     //needs to filter search results
@@ -38,10 +39,13 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
 
     return (
         <div>
-            <h1>My Closet</h1>
-
+            <h1>Closet</h1>
+                <div className = "about-card">
+                <p>Here you can upload and save items from your closet</p>
+                </div>
+        <div className = "search-form">
         <form onSubmit={handleSearch}>
-            <label>Search:</label>
+            <label>Search: </label>
             <input 
             type="text"
             id="searchbar"
@@ -50,9 +54,12 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
             <button type="submit">Search</button>
             <button type="button" onClick={handleClear}>Clear</button>
         </form>
+        </div>
 
-            <h2>Your items</h2>
-            {items.length ===0?(
+        <div>
+             <h2>Your items</h2>
+            <AlertModal message={notice} onClose={()=>setNotice('')}/>
+            {items.length===0?(
                 <p> Your closet is empty. Add your first item.</p>
             ):(
                 <ul className="item-grid">
@@ -66,9 +73,11 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
                     ))}
                 </ul>
             )}
+        </div>
 
-            <ClosetForm onSave={handleSave} />
-            {notice && <p role="status">{notice}</p>}
+        <div className = "closet-form">
+            <ClosetForm onSave={handleSave} />  
+        </div>
 
         </div>
     ); 
