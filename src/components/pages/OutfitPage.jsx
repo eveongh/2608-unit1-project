@@ -2,6 +2,7 @@ import {useState} from 'react';
 //don't need to import closet items from closetpage, bc it should be in App.jsx
 import {Link} from 'react-router';
 import AlertModal from '../AlertModal';
+import PageIntro from '../PageIntro';
 
 //three rows in order: top, bottom, shoes
 const rowItems = ['Top', 'Bottom', 'Shoes'];
@@ -79,8 +80,8 @@ const OutfitPage = ({items, onAddOutfit}) => {
     return (
         <div>
             <h1>Outfits</h1>
-            <div className = "about-card">
-            <p>Here you can create outfits from the items you saved. </p>
+            <div>
+            <PageIntro text="Here you can create outfits from the items you saved." />
             </div>
            
             <div>
