@@ -4,19 +4,22 @@ const AboutPage = () => {
             <h1>About</h1>
             <div className="aboutpage-card">
             <p>
-                <h2>Hello!</h2> This is a solo project built in React. Use this app to catalog items from your closet and build outfits from what you already own. 
+                <h2>Hello!</h2> This is a project built in React. Use this app to help you organize your closet and create outfits from what you already own. 
             </p>
             <p>
-                <h3>Future implementations</h3>
+                <h3>What can you do?</h3>
                 <ul className="about-list">
                     <li>
-                        More ways to categorize
+                        Save items to your digital closet
                     </li>
                     <li>
-                        More ways to tag items
+                        Browse your saved closet items
                     </li>
                     <li>
-                        Much, much more!
+                        Create and save outfits from pieces you already own
+                    </li>
+                    <li>
+                        Roll the dice on the homepage for randomized suggestions
                     </li>
                 </ul>
             </p>
