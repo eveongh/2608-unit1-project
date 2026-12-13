@@ -335,8 +335,14 @@ footer {
         padding: 1.25rem;
     }
 
-    .outfit-carousel {
-        flex-wrap:wrap;
-        gap: 12px;
+    header {
+        flex-direction: column; 
     }
+
+    nav ul {
+        flex-wrap: nowrap;
+        gap: 4px;
+        padding: 0;
+    }
+
 }
