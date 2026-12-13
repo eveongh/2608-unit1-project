@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {Link} from 'react-router';
 import randomize_icon from '../../assets/randomize_icon.png';
+import PageIntro from '../PageIntro';
 
 const HomePage = ({items, outfits}) => {
 
@@ -47,8 +48,8 @@ const HomePage = ({items, outfits}) => {
         return (
             <div>
                 <h1>Home</h1>
-                <div className="about-card">
-                    <p>Here you can view outfits you created</p>
+                <div>
+                   <PageIntro text="Here you can view outfits you created."/>
                 </div>
                 <p>Nothing's here. Try <Link to="/outfits">making something first</Link></p>
             </div>

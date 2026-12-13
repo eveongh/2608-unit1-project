@@ -2,6 +2,7 @@ import {useState} from 'react';
 import ClosetForm from "../ClosetForm";
 import SearchBar from '../SearchBar';
 import AlertModal from '../AlertModal';
+import PageIntro from '../PageIntro';
 
 const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
     const [notice, setNotice] = useState('');
@@ -28,8 +29,8 @@ const ClosetPage = ({items, onAddItem, onDeleteItem}) => {
     return (
         <div>
             <h1 id="closet-top">Closet</h1>
-                <div className = "about-card">
-                <p>Here you can upload and save items from your closet</p>
+                <div>
+                <PageIntro text="Here you can upload and save items from your closet"/>
                 </div>
 
             {/*SearchBar component*/}
