@@ -7,4 +7,5 @@ const PageIntro = ({text}) => {
     );
 };
 
+
 export default PageIntro;
