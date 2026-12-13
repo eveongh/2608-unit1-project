@@ -12,15 +12,16 @@ const ClosetForm = ({onSave}) => {
     const file = e.target.files[0];
     if(!file) return; 
 
- //bc we are using local storage, image needs to be converted into Base64... 
- //spread syntax '...' to copy existing key-value pairs into the new object
-  setErrors((prev)=> ({...prev,image:''}));
-  const reader = new FileReader();
-  reader.onload=()=>setImageSrc(reader.result);
-  reader.readAsDataURL(file); 
+  //bc we are using local storage, image needs to be turned into text (Base64)
+  const reader=newFileReader();
+  //when the reader finishes, save the text as the image
+  reader.onload=()=> {
+    setImageSrc(reader.result);
+  };
+  reader.readAsDataURL(file);
 };
 
-    //validations
+  //validations
   const validate = () => {
     const next = {};
     if (!imageSrc) next.image = 'Please add an image';
@@ -32,20 +33,20 @@ const ClosetForm = ({onSave}) => {
   };
 
   //for submit button
-  const handleSubmit = (e) => {
+    const handleSubmit = (e) => {
     e.preventDefault(); //stops the page from reloading
     const nextErrors = validate();
     setErrors(nextErrors); 
-    if (Object.keys(nextErrors).length>0) return; 
+    if (nextErrors.image || nextErrors.name || nextErrors.category) return; 
 
-    onSave({name: name.trim(),category, imageSrc});
+    onSave ({name: name.trim(), category:category, imageSrc:imageSrc});
 
     //clears the form after successful save
     setName('');
     setCategory('');
     setImageSrc('');
-    e.target.reset();
-  }
+    e.target.reset(); //clears file picker
+  };
 
   //clear button
   const handleClear = () =>{
@@ -56,7 +57,6 @@ const ClosetForm = ({onSave}) => {
 
     return (
       <>
-      
         <form onSubmit = {handleSubmit} noValidate>
         <fieldset>
           <label>Add an item (Required): </label>
@@ -85,8 +85,8 @@ const ClosetForm = ({onSave}) => {
               </span>))}
               {errors.category && <p role="alert">{errors.category}</p>}
         </fieldset>
-        <button type="submit">Submit</button>
-        <button type="button" onClick ={handleClear}>Clear</button>
+        <button type="submit" className="btn">Submit</button>
+        <button type="button" onClick ={handleClear} className="btn">Clear</button>
         </form>
       </>
     );

@@ -4,7 +4,7 @@
     --border-color: #b6cdbd;
     --hover-color: #5c715e;
     --main-text-color:#2b2b2b;
-    --error-color:#b42318;
+    --shadow-color:#394a51; 
 }
 
 a,
@@ -24,14 +24,57 @@ nav {
     top: 0;
 }
 
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--nav-color);
+    padding: 10px 24px;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.2rem;
+    letter-spacing: 0.12em;
+}
+
+.app-icon {
+    width: 60px;
+    height: auto;
+}
+
 .about-card {
-    max-width: 850px;
-    margin: 2rem auto;
-    padding: 8px;
-    background-color: white;
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    text-align: center;
+    border-left: 4px solid var(--hover-color);
+    padding-left: 10px;
+}
+
+.about-list {
+    list-style-type:"✦     ";
+    line-height: 1.7;
+}
+
+.signature {
+    color: var(--hover-color);
+    margin-top: 24px;
+}
+.randomize-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    display: block;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.randomize-btn:hover {
+    transform: rotate(15deg);
+}
+
+.randomize-btn img{
+    width: 43px;
+    height: 43px;
 }
 
 main {
@@ -74,7 +117,7 @@ h1, h2, h3 {
 
 .modal-container {
     position: fixed;
-    inset:0;
+    inset: 0;
     display: flex;
     align-items: center; 
     justify-content: center;
@@ -88,9 +131,10 @@ h1, h2, h3 {
     max-width: 380px;
     width: 90%;
     text-align: center;
+    box-shadow: 0 12px 30px var(--shadow-color);
 }
 
-button {
+.btn {
     background-color:var(--border-color);
     color:var(--main-text-color);
     cursor:pointer;
@@ -101,7 +145,7 @@ button {
     margin-right: 2px;
 }
 
-button:hover {
+.btn:hover {
     background-color: var(--hover-color);
     color: white;
     transition:0.25s ease;
@@ -230,6 +274,11 @@ footer {
     justify-content: center;
 }
 
+.aboutpage-card {
+    border-left: 4px solid var(--hover-color);
+    padding-left: 20px;
+}
+
 /*ANIMATIONS*/
 
 @keyframes fadeIn{
@@ -289,17 +338,5 @@ footer {
     .outfit-carousel {
         flex-wrap:wrap;
         gap: 12px;
-    }
-}
-
-/*Tablets & wide screens*/
-@media (max-width:900px) {
-    .item-grid {
-        grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
-    }
-
-    .outfit-list {
-        flex-wrap: wrap;
-        justify-content: center;
     }
 }

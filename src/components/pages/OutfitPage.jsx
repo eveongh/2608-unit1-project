@@ -7,6 +7,7 @@ import AlertModal from '../AlertModal';
 const rowItems = ['Top', 'Bottom', 'Shoes'];
 
 const OutfitPage = ({items, onAddOutfit}) => {
+    //which item number each row is showing
     const [selected, setSelected] = useState({
         Top:0,
         Bottom:0,
@@ -25,19 +26,29 @@ const OutfitPage = ({items, onAddOutfit}) => {
     };
 
     const handleSaveOutfit = () => {
-        const chosen = rowItems.map(showItem).filter(Boolean); 
-        onAddOutfit({itemIds: chosen.map((item)=>item.id) }) //this will save just the IDs
+        //colects the id of item showing in each row
+        const itemIds=[];
+        for(let i=0;i<rowItems.length;i++){
+            const item = showItem(rowItems[i]);
+            if (item) {
+                itemIds.push(item.id);
+            }
+        }
+        if (itemIds.length <3) {
+            setNotice ('Please add more items');
+            return;
+        }
+        onAddOutfit(itemIds); //this will save just the IDs
         setNotice('Outfit saved');
-    }
+    };
 
-    //move function
+    //move left (-1) or right (1) in one row
     const moveBy = (category, direction) => {
         const list = itemsIn(category);
-       
         if (list.length === 0) return;
 
-        setSelected((prev) => {
-            let newIndex = prev[category] + direction; 
+            let newIndex = selected[category] + direction;
+            //go back around the other end 
             if (newIndex < 0) {
                 newIndex = list.length -1; 
             }
@@ -45,12 +56,14 @@ const OutfitPage = ({items, onAddOutfit}) => {
                 newIndex = 0;
             }
 
-            return {
-            ...prev, 
-            [category]: newIndex,
-            };
-        });
-    }
+        const newSelected = {
+            Top: selected.Top,
+            Bottom: selected.Bottom,
+            Shoes: selected.Shoes,
+        };
+        newSelected[category]=newIndex;
+        setSelected(newSelected);
+    };
 
     if (items.length === 0) {
         return (
@@ -79,33 +92,26 @@ const OutfitPage = ({items, onAddOutfit}) => {
                 const item = showItem(category);
                 return (
                     <div key={category}> 
-                        <h2>{category}</h2>
+                        <h3>{category}</h3>
 
-                        <button type="button" aria-label={`Previous ${category}`} onClick={()=>moveBy(category,-1)}>Button left</button>
-                        {item ? (
-                        <>
-                            <img src = {item.imageSrc} alt = {item.name || item.category} /> 
-                            <span>{item.name}</span>
-                        </> ) : (
-                            <span>Nothing added yet.</span>
-                        )}
-                        <button type="button" aria-label={`Next ${category}`} onClick={()=>moveBy(category,+1)}>Button right</button>
+                        <button type="button" aria-label={`Previous ${category}`} onClick={()=>moveBy(category,-1)}className="btn">Button left</button>
+                       
+                        {item && <img src={item.imageSrc} alt={item.name || item.category} />}
+                        {item && <span>{item.name}</span>}
+                        {!item && <span>Nothing added yet</span>}
+
+                        <button type="button" aria-label={`Next ${category}`} onClick={()=>moveBy(category,+1)}className="btn">Button right</button>
                     </div>
-                )
+                );
             })}
             </div>
             
                 <div>
-                    <button type="button" onClick={handleSaveOutfit}>Save</button> 
+                    <button type="button" onClick={handleSaveOutfit}className="btn">Save</button> 
                 </div> 
             </div>
         </div>
-    ) 
-}
+    );
+};
+
 export default OutfitPage;
-
-
-//TODO #4: CREATE AN OUTFIT PAGE
-    //TODO #4A: This page should pull items from the closet
-    //TODO #4B: Users should be able to click on buttons to navigate through closet items. Will need to create rows for which item of the outfit is showing. 
-    //TODO #4C: Save outfit feature 

@@ -1,69 +1,93 @@
-import {useState} from 'react'; //where outfits will get imported from App.jsx
+import {useState} from 'react';
 import {Link} from 'react-router';
+import randomize_icon from '../../assets/randomize_icon.png';
 
 const HomePage = ({items, outfits}) => {
 
-//only keeps outfits that still have at least one item saved in the closet
-const savedOutfits = outfits.filter((outfit) =>
-  (outfit.itemIds || []).some((id) => items.some((item) => item.id === id))
-);
+    //starts on the first saved outfit
+    const [index,setIndex] = useState(0);
 
-//randomize outfit on refresh
-const [index, setIndex] = useState(()=>Math.floor(Math.random()*savedOutfits.length));
+    //only keeps outfits that meet requirements
+    const savedOutfits = [];
 
-//in case there's nothing to show yet
-if (savedOutfits.length === 0) {
-    return (
-        <div> 
-            <h1>Home</h1>
-            <div className = "about-card">
-                <p>Here you can view outfits you created.</p>
+    for (let i=0; i<outfits.length;i++){
+        const outfit=outfits[i];
+        const ids=outfit.itemIds || [];
+
+        let hasTop=false;
+        let hasBottom=false;
+        let hasShoes= false;
+
+        //look up each id in the closet
+        for (let j=0;j<ids.length;j++) {
+            const id=ids[j];
+
+            for (let k=0;k<items.length;k++) {
+                if (items[k].id ===id) {
+                    if (items[k].category==='Top') hasTop=true;
+                    if (items[k].category==='Bottom') hasBottom=true;
+                    if (items[k].category ==='Shoes') hasShoes=true;
+                }
+            }
+        }
+
+        //only save if all three were found
+        if (hasTop && hasBottom && hasShoes) {
+            savedOutfits.push(outfit);
+        }
+    }
+
+    //randomize button picks a new outfit
+    const handleRandomize = () => {
+        setIndex(Math.floor(Math.random()*savedOutfits.length));
+    };
+
+    //in case there's nothing yet
+    if (savedOutfits.length===0) {
+        return (
+            <div>
+                <h1>Home</h1>
+                <div className="about-card">
+                    <p>Here you can view outfits you created</p>
+                </div>
+                <p>Nothing's here. Try <Link to="/outfits">making something first</Link></p>
             </div>
-            <p>Nothing's saved yet. Try <Link to="/outfits"> making something first.</Link></p>
-        </div>
-    )
-}
+        );
+    }
 
-// pick from filtered list. the ? : is a backup guard for an empty list.
-const outfit = savedOutfits.length > 0 ? savedOutfits[index % savedOutfits.length] : null;
-const outfitItems = (outfit?.itemIds || []).map((id)=>items.find((item)=>item.id ===id)).filter(Boolean);
+    //% keeps index in range if an outfit gets deleted
+    const outfit=savedOutfits[index % savedOutfits.length];
+    const ids=outfit.itemIds || [];
 
-//for prev and next buttons
-const previousOutfit =()=> {
-    setIndex((prev)=>
-    prev===0?savedOutfits.length-1:prev-1);
-}
-
-const nextOutfit =()=>{
-    setIndex((prev)=>(prev+1)%savedOutfits.length)
-}
+    //get the actual items for this outfit
+    const outfitItems=[];
+    for (let i=0; i<ids.length;i++) {
+        for (let j=0; j<items.length;j++) {
+            if (items[j].id===ids[i]) {
+                outfitItems.push(items[j]);
+            }
+        }
+    }
 
     return (
-    <div>
-        <h1>Home</h1>
-        <div className = "about-card">
-        <p>Here you can view outfits you created.</p>
-        </div>
-        {/*carousel*/}
-        <div className="outfit-carousel">
+        <div>
+            <h1>Home</h1>
+            <div className="about-card">
+                <p>Here you can view outfits you created</p>
+            </div>
+            <button type="button" onClick={handleRandomize} className="randomize-btn">
+                <img src={randomize_icon} alt="Randomize outfit"/>
+            </button>
             <ul className="outfit-list">
-                <button type="button" onClick={previousOutfit} className="home-nav">Prev</button>
-                {outfitItems.map((item)=> (
+                {outfitItems.map((item)=>(
                     <li key={item.id} className="item-card">
                         <img src={item.imageSrc} alt={item.name || item.category}/>
                         <span>{item.name}</span>
                     </li>
                 ))}
-                <button type="button" onClick={nextOutfit} className="home-nav">Next</button>
             </ul>
         </div>
-    s</div>
-    ) 
-}
+    );
+};
 
 export default HomePage;
-
-//TODO #5: Homepage
-    //TODO #5A: Display outfits (randomized)
-    //TODO #5B: Arrow buttons to navigate between saved outfits
-    //FIX #5A: Need to add limit. It goes on forever without it. 
