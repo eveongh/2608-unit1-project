@@ -77,7 +77,7 @@ const HomePage = ({items, outfits}) => {
                 <p>Here you can view outfits you created</p>
             </div>
             <button type="button" onClick={handleRandomize} className="randomize-btn">
-                <img src= {`${import.meta.env.BASE_URL}`{randomize_icon}} alt="Randomize outfit"/>
+                <img src= {randomize_icon} alt="Randomize outfit"/>
             </button>
             <ul className="outfit-list">
                 {outfitItems.map((item)=>(
