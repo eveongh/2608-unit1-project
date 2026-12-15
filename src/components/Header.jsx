@@ -5,7 +5,7 @@ const Header = () => {
     return (
         <header>
             <div className="icon">
-                  <img src={hanger_iconv3} alt= "app logo" className="app-icon"/>
+                  <img  src= {`${import.meta.env.BASE_URL}`{hanger_iconv3}} alt= "app logo" className="app-icon"/>
                     <strong>OOTD</strong>
             </div>
             <NavMenu/> {/*Moved to header bc it's the same on every page.*/}

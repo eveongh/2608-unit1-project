@@ -85,6 +85,7 @@ const addOutfit = (itemIds) => {
     <div>
       <Header />
       <main>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<HomePage items={items} outfits={outfits}/>} />
         <Route path="/about" element={<AboutPage />} />
@@ -100,9 +101,11 @@ const addOutfit = (itemIds) => {
           />
         <Route path="*" element={<Navigate to="/" />} /> {/*Redirects back to homepage */}
       </Routes>
+      </BrowserRouter>
       </main>
       <Footer />
     </div>
+    </BrowserRouter>
   )
 }
 

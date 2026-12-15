@@ -10,7 +10,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 >
                     <img
-                    src={githubIcon}
+                     src= {`${import.meta.env.BASE_URL}`{githubIcon}}
                     alt= "GitHub"
                     width = "20"
                     height = "20"
