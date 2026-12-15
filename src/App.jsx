@@ -105,7 +105,6 @@ const addOutfit = (itemIds) => {
       </main>
       <Footer />
     </div>
-    </BrowserRouter>
   )
 }
 
