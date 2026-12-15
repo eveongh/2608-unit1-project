@@ -1,5 +1,5 @@
 import './App.css';
-import {Navigate, Routes, Route} from 'react-router';
+import {HashRouter, Routes, Route, Navigate} from 'react-router';
 import AboutPage from './components/pages/AboutPage';
 import ClosetPage from './components/pages/ClosetPage';
 import OutfitPage from './components/pages/OutfitPage';
@@ -85,7 +85,7 @@ const addOutfit = (itemIds) => {
     <div>
       <Header />
       <main>
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <HashRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<HomePage items={items} outfits={outfits}/>} />
         <Route path="/about" element={<AboutPage />} />
@@ -101,7 +101,7 @@ const addOutfit = (itemIds) => {
           />
         <Route path="*" element={<Navigate to="/" />} /> {/*Redirects back to homepage */}
       </Routes>
-      </BrowserRouter>
+      </HashRouter>
       </main>
       <Footer />
     </div>
